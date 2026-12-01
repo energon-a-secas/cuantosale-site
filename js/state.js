@@ -2,12 +2,13 @@ import { createStore } from './neorgon-persist.js';
 
 const preferences = createStore({ key: 'cuantosale-site:preferences', version: 1 });
 
+// `toppings` draws the chip's dots; `noun` reads in "Un italiano sale".
 export const STYLES = [
-  { key: 'italiano', short: 'Italiano' },
-  { key: 'completo', short: 'Completo' },
-  { key: 'dinamico', short: 'Dinámico' },
-  { key: 'hot_dog', short: 'Hot dog' },
-  { key: 'as', short: 'As' },
+  { key: 'italiano', short: 'Italiano', noun: 'Un italiano', toppings: ['tomate', 'palta', 'mayo'] },
+  { key: 'completo', short: 'Completo', noun: 'Un completo', toppings: ['tomate', 'chucrut', 'mayo'] },
+  { key: 'dinamico', short: 'Dinámico', noun: 'Un dinámico', toppings: ['tomate', 'palta', 'chucrut', 'americana'] },
+  { key: 'hot_dog', short: 'Hot dog', noun: 'Un hot dog', toppings: ['vienesa'] },
+  { key: 'as', short: 'As', noun: 'Un as', toppings: ['carne', 'tomate', 'palta'] },
 ];
 
 export const state = {

@@ -72,7 +72,7 @@ export function bindEvents(s) {
   $('nearMe').addEventListener('click', () => {
     if (s.here) {
       s.here = null;
-      $('nearMe').textContent = 'Cerca de mí';
+      $('nearMe').setAttribute('aria-pressed', 'false');
       render(s);
       return;
     }
@@ -85,7 +85,7 @@ export function bindEvents(s) {
       (pos) => {
         s.here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         $('nearMe').disabled = false;
-        $('nearMe').textContent = 'Ordenar por precio';
+        $('nearMe').setAttribute('aria-pressed', 'true');
         render(s, { fit: false });
         showHere(s.here);
       },

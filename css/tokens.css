@@ -1,0 +1,50 @@
+/* Cuánto Sale palette: a light, warm "fuente de soda" look (bun, mayo, tomato, palta).
+   Overrides the fleet's dark tokens from base.css for this site only, the way dossier-site
+   does. Linked after style.css. The Header Kit custom skin is in css/style.css. */
+:root {
+  color-scheme: light;
+
+  --bg: #FFF7EC;                 /* mayo cream */
+  --surface-1: #FFFFFF;
+  --surface-2: #FCEBD5;          /* toasted bun, light */
+  --border-subtle: #F6E4CC;
+  --border: #EED7B8;
+  --border-strong: #DDBB90;
+  --text-primary: #3A2216;       /* dark crust */
+  --text-secondary: #6A4A37;
+  --text-muted: #8A6A55;
+
+  --accent: #D9382A;             /* ketchup / tomato, 4.7:1 on white */
+  --accent-bright: #EF4A3A;
+  --on-accent: #FFFFFF;
+  --mustard: #F2B705;
+  --palta: #5E9B2E;
+
+  --font: "Nunito", ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  --surface-toast: #3A2216;
+  --shadow-card: 0 1px 2px rgba(90, 50, 20, .06), 0 6px 18px rgba(90, 50, 20, .08);
+  --shadow-modal: 0 24px 48px rgba(90, 50, 20, .25);
+
+  /* Price bands: text colours pass 4.5:1 on white; fills carry dark text */
+  --price-low: #3D7F1F;
+  --price-mid: #9A6400;
+  --price-high: #C2321F;
+  --pin-low: #9BD46A;
+  --pin-mid: #FFD45C;
+  --pin-high: #FF8A6B;
+
+  /* Footer Kit reads these */
+  --footer-text: var(--text-muted);
+  --footer-text-strong: var(--text-secondary);
+  --footer-border: var(--border);
+  --footer-border-strong: var(--border-strong);
+  --footer-hover: var(--surface-2);
+}
+
+html { color-scheme: light; }
+body { background: var(--bg); color: var(--text-primary); }

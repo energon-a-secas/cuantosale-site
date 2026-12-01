@@ -514,3 +514,15 @@ button:active,
     max-width: none;
   }
 }
+
+/* ── Header Kit custom skin (packages/neorgon-ui/header/README.md, "custom") ──
+   Tokens only. Ketchup into tomato; mustard for the accent. */
+html:not([data-theme]) .header-bar[data-header-skin="custom"],
+html:not([data-theme]) :is(.neo-footer, .neo-top, .neo-modal, .neo-beacon-link) {
+  --header-bg-start: #F08A24;
+  --header-bg-mid:   #E2462F;
+  --header-bg-end:   #B92B1E;
+  --header-accent:   #FFE08A;
+  --header-menu-bg:  #B92B1E;
+  --header-focus:    #FFF3C4;
+}

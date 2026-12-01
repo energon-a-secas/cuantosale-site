@@ -46,3 +46,4 @@ skills-archived/
 # wrangler's local state and the Worker's dev secrets.
 .wrangler/
 .dev.vars*
+CNAME.pending

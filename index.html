@@ -11,12 +11,12 @@
        sandbox are ignored in a meta tag, so they are left out. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-na6phygP/tfoCIp4oBeQgGJJpQsZob/udrLum+20QTI=' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.neorgon.org/v1.0.0/; img-src 'self' data: https://neorgon.goatcounter.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://neorgon.goatcounter.com https://cloudflareinsights.com; manifest-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Cuánto Sale">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="neo-mark" content="on">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="site.webmanifest">
   <title>Cuánto Sale</title>
   <meta name="description" content="Cuánto sale un completo en Santiago: precios por comuna y en el mapa, leídos de la carta de cada local.">
   <meta property="og:title" content="Cuánto Sale">
@@ -30,7 +30,7 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cuantosale.neorgon.com/">
   <meta property="og:locale" content="es_CL">
-  <meta name="theme-color" content="#040714">
+  <meta name="theme-color" content="#E2462F">
   <!-- og:image: uncomment when the social preview exists (1200x630 JPG from og-studio, `make og`);
        a live tag pointing at a missing og-preview.jpg is a 404 in every link preview
   <meta property="og:image" content="https://cuantosale.neorgon.com/og-preview.jpg">
@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="https://cdn.neorgon.org/v1.0.0/styles/base.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/app.css">
   <!-- template:styles -->
   <!-- /template:styles -->
@@ -86,13 +87,13 @@
   <!-- Neorgon Header Kit contract (packages/neorgon-ui/header/README.md).
        data-header-mode: hub (glass) | content (sticky gradient) | app (slim, auto-hides on scroll).
        Pick content for learning/content sites, app for tool-dense sites. -->
-  <header class="header-bar" data-header-mode="app">
+  <header class="header-bar" data-header-mode="app" data-header-skin="custom">
     <div class="header-logo">
       <!-- PATTERN: one link: mark + name go to THIS site's home (root or #home)
            so clicking either resets the view. The hub icon in .header-right
            is the only header link to neorgon.com. -->
       <a href="./" class="header-title-link">
-        <img src="energon-classic-logo.png" class="header-logo-img" alt="">
+        <img src="logo.svg" class="header-logo-img" alt="" width="36" height="36">
         <div class="header-title-wrap">
           <h1>Cuánto Sale</h1>
           <div class="header-subtitle">Precios de completos en Santiago, por comuna</div>
@@ -163,14 +164,17 @@
         <div class="cs-legend" id="legend" aria-hidden="true"></div>
       </div>
       <div class="cs-side">
-        <section class="cs-panel" id="panel-comunas" role="tabpanel" aria-labelledby="tab-comunas">
-          <h2 class="cs-h2">Por comuna</h2>
+        <section class="cs-panel cs-card" id="panel-comunas" role="tabpanel" aria-labelledby="tab-comunas">
+          <h2 class="cs-h2">Ranking por comuna</h2>
           <div class="cs-comunas" id="comunaTable"></div>
         </section>
-        <section class="cs-panel" id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+        <section class="cs-panel cs-card" id="panel-list" role="tabpanel" aria-labelledby="tab-list">
           <div class="cs-list-head">
             <h2 class="cs-h2" id="listTitle">Locales</h2>
-            <button class="btn btn--secondary btn--sm" type="button" id="nearMe">Cerca de mí</button>
+            <button class="cs-near" type="button" id="nearMe" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <span>Cerca de mí</span>
+            </button>
           </div>
           <ol class="cs-venues" id="venueList"></ol>
         </section>

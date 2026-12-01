@@ -24,3 +24,11 @@ Spanish UI (`lang="es"`).
   filter on `.cs-map .leaflet-tile-pane`. A new tile host must be added to `img-src` in the CSP.
 - Hero "Locales" counts a chain once (API `one_per_chain=true`); the list and map show every branch.
 - Sign-in (Clerk via the Neorgon Auth Kit) is planned, not wired; the slot comment is in `index.html`.
+- Light, warm palette: `css/tokens.css` overrides the fleet's dark base.css tokens (as
+  dossier-site does); the header uses the Kit's `custom` skin, declared at the end of
+  `css/style.css`. The favicon set is a hand-drawn completo (`favicon.svg`, `logo.svg`), not the
+  Favicon Kit's hexagon glyph, at the owner's request (2026-12-01).
+- The custom domain waits on DNS: `CNAME.pending` holds `cuantosale.neorgon.com`. Until the
+  Namecheap record exists the site is served at https://energon-a-secas.github.io/cuantosale-site/,
+  so every asset path in `index.html` is relative. To switch: create the DNS record, rename
+  `CNAME.pending` to `CNAME`, commit, push.

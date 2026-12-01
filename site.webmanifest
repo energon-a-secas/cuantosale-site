@@ -15,9 +15,17 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
-  "theme_color": "#040714",
-  "background_color": "#040714",
-  "display": "standalone"
+  "theme_color": "#E2462F",
+  "background_color": "#FFF7EC",
+  "display": "standalone",
+  "lang": "es-CL",
+  "description": "Cuánto sale un completo en Santiago, por comuna y en el mapa."
 }
