@@ -9,7 +9,7 @@
        package CDN: a Convex deployment adds its https and wss URLs to connect-src, and sign-in
        adds the CSP table in packages/neorgon-ui/auth/README.md. frame-ancestors, report-uri and
        sandbox are ignored in a meta tag, so they are left out. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-na6phygP/tfoCIp4oBeQgGJJpQsZob/udrLum+20QTI=' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.neorgon.org/v1.0.0/; img-src 'self' data: https://neorgon.goatcounter.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://neorgon.goatcounter.com https://cloudflareinsights.com; manifest-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-na6phygP/tfoCIp4oBeQgGJJpQsZob/udrLum+20QTI=' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.neorgon.org/v1.0.0/; img-src 'self' data: https://neorgon.goatcounter.com https://server.arcgisonline.com; font-src 'self'; connect-src 'self' https://neorgon.goatcounter.com https://cloudflareinsights.com; manifest-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -165,7 +165,7 @@
       </div>
       <div class="cs-side">
         <section class="cs-panel cs-card" id="panel-comunas" role="tabpanel" aria-labelledby="tab-comunas">
-          <h2 class="cs-h2">Ranking por comuna</h2>
+          <h2 class="cs-h2">Por comuna</h2>
           <div class="cs-comunas" id="comunaTable"></div>
         </section>
         <section class="cs-panel cs-card" id="panel-list" role="tabpanel" aria-labelledby="tab-list">
@@ -195,7 +195,7 @@
       <p>Cuenta un completo vendido solo: quedan fuera combos, promos, packs, ítems con papas o bebida, minis, pizzas y sándwiches con el mismo nombre, y todo precio fuera de $1.000 a $15.000.</p>
       <p>Cada local cuenta una vez por tipo, con su ítem más barato de tamaño normal. Una cadena con una sola carta cuenta una vez en la mediana de cada comuna. Con menos de cinco locales, la cifra de una comuna es poco firme y se marca así.</p>
       <p>Los minutos de sueldo mínimo son la mediana dividida por el sueldo mínimo bruto por hora. Los precios son una foto de la fecha de lectura, no están en vivo.</p>
-      <p>Datos: índice de completos de taim (Ganimedes). Locales © colaboradores de OpenStreetMap (ODbL 1.0) y Overture Maps Foundation. Mapa base © colaboradores de OpenStreetMap.</p>
+      <p>Datos: índice de completos de taim (Ganimedes). Locales © colaboradores de OpenStreetMap (ODbL 1.0) y Overture Maps Foundation. Mapa base © Esri, HERE, Garmin y colaboradores de OpenStreetMap. Los enlaces a Google Maps buscan el local por nombre y comuna.</p>
     </template>
   </footer>
 

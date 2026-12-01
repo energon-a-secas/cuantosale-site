@@ -20,8 +20,11 @@ Spanish UI (`lang="es"`).
   after the API's seed is rebuilt. Run it with `PYTHONUTF8=1` on Windows.
 - `/completos/meta` returns some labels double-encoded (UTF-8 read as Latin-1); `snapshot.py`
   repairs them (`fix_text`). Drop that once the API is fixed.
-- CARTO basemaps now answer "API KEY REQUIRED"; tiles are OSM standard, warmed with a CSS
-  filter on `.cs-map .leaflet-tile-pane`. A new tile host must be added to `img-src` in the CSP.
+- Base map: Esri Light Gray Canvas, base plus reference (labels) layers, keyless, max zoom 16.
+  CARTO basemaps answer "API KEY REQUIRED" (checked 2026-12-01). A new tile host must be added to
+  `img-src` in the CSP, and its attribution kept in `js/map.js`.
+- "Google Maps" links are Maps URLs searches for "name, comuna, Santiago, Chile" (no key, no
+  place id in the data), so a chain branch may open the wrong branch.
 - Hero "Locales" counts a chain once (API `one_per_chain=true`); the list and map show every branch.
 - Sign-in (Clerk via the Neorgon Auth Kit) is planned, not wired; the slot comment is in `index.html`.
 - Light, warm palette: `css/tokens.css` overrides the fleet's dark base.css tokens (as

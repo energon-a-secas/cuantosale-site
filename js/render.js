@@ -1,6 +1,6 @@
 import { $, escHtml } from './utils.js';
 import { STYLES, current, visibleVenues } from './state.js';
-import { money, decimal, km, readDate, band } from './format.js';
+import { money, decimal, km, readDate, band, kindLabel, googleMapsUrl, menuUrl } from './format.js';
 import { drawVenues } from './map.js';
 
 const styleOf = (key) => STYLES.find((s) => s.key === key) || { short: key, noun: key, toppings: [] };
@@ -76,22 +76,34 @@ export function renderComunas(s) {
   $('comunaTable').innerHTML = rows || '<p class="cs-muted">Sin comunas.</p>';
 }
 
+const PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const MENU_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>';
+
+export function venueActions(v) {
+  const menu = menuUrl(v);
+  return `<a class="cs-act" href="${escHtml(googleMapsUrl(v))}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Google Maps</span></a>
+    ${menu ? `<a class="cs-act" href="${escHtml(menu)}" target="_blank" rel="noopener noreferrer">${MENU_SVG}<span>Carta</span></a>` : ''}`;
+}
+
 export function renderVenues(s) {
   const venues = visibleVenues(s);
   const overall = current(s).overall;
-  $('listTitle').textContent = s.here ? 'Más cerca de ti' : 'Del más barato';
+  $('listTitle').textContent = s.here ? 'Cerca de ti' : 'Dónde comer';
   $('venueList').innerHTML = venues.map((v) => {
     const cheapest = v.items.slice().sort((a, b) => a.price_clp - b.price_clp)[0];
-    const chain = v.chain ? '<span class="cs-badge cs-badge--soft" title="Misma carta en varias sucursales">cadena</span>' : '';
-    return `<li>
-      <button type="button" class="cs-venue${v.id === s.selected ? ' is-on' : ''}" data-venue="${escHtml(v.id)}">
-        <span class="cs-venue__price cs-venue__price--${band(v.price_clp, overall)}">${money(v.price_clp)}</span>
-        <span class="cs-venue__body">
-          <span class="cs-venue__name">${escHtml(v.name)} ${chain}</span>
-          <span class="cs-venue__meta">${escHtml(cheapest?.name || '')} · ${escHtml(v.comuna)}</span>
+    const chain = v.chain ? ' · cadena' : '';
+    const dist = v._km != null && s.here ? ` · ${km(v._km)}` : '';
+    return `<li class="cs-venue${v.id === s.selected ? ' is-on' : ''}">
+      <button type="button" class="cs-venue__main" data-venue="${escHtml(v.id)}" aria-label="${escHtml(v.name)}, ${money(v.price_clp)}, ver en el mapa">
+        <span class="cs-venue__name">${escHtml(v.name)}</span>
+        <span class="cs-venue__meta">${escHtml(kindLabel(v.kind))} · ${escHtml(v.comuna)}${chain}${dist}</span>
+        <span class="cs-dish">
+          <span class="cs-dish__name">${escHtml(cheapest?.name || '')}</span>
+          <span class="cs-dish__leader" aria-hidden="true"></span>
+          <span class="cs-dish__price cs-dish__price--${band(v.price_clp, overall)}">${money(v.price_clp)}</span>
         </span>
-        ${v._km != null && s.here ? `<span class="cs-venue__km">${km(v._km)}</span>` : ''}
       </button>
+      <div class="cs-venue__actions">${venueActions(v)}</div>
     </li>`;
   }).join('') || '<li class="cs-muted">Ningún local con este tipo en esta comuna.</li>';
   return venues;

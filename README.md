@@ -34,7 +34,7 @@ Pick a style (italiano, completo, dinámico, hot dog, as) and see the median pri
 range and how many minutes of minimum wage it costs, per comuna and venue by venue on a
 map. On a phone, "Cerca de mí" sorts the venues by distance. No account needed.
 
-**Live:** cuantosale.neorgon.com (not published yet)
+**Live:** https://energon-a-secas.github.io/cuantosale-site/ (cuantosale.neorgon.com once DNS is set)
 
 ---
 
@@ -60,7 +60,7 @@ python3 scripts/snapshot.py      # rewrites data/completos.json from the live AP
 
 Coverage today: Providencia, Ñuñoa and Las Condes, menus read 23 to 27 November 2026.
 
-Map tiles: OpenStreetMap standard tiles (attribution shown on the map). Leaflet 1.9.4 is vendored
+Map tiles: Esri Light Gray Canvas (attribution shown on the map). Each venue links to a Google Maps search and to its own menu page. Leaflet 1.9.4 is vendored
 in `vendor/leaflet/` (BSD-2-Clause).
 
 ---

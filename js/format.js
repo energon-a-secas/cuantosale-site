@@ -33,3 +33,17 @@ export function band(price, overall) {
   if (price >= overall.p75_clp) return 'high';
   return 'mid';
 }
+
+const KINDS = { restaurant: 'Restaurante', fast_food: 'Comida rápida', cafe: 'Café', bar: 'Bar', pub: 'Bar' };
+export const kindLabel = (k) => KINDS[k] || 'Local';
+
+/** Google Maps search for the venue (Maps URLs, no key): name and comuna, Santiago. */
+export function googleMapsUrl(v) {
+  const q = `${v.name}, ${v.comuna}, Santiago, Chile`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+/** The venue's own menu page, or its site; only http(s). */
+export function menuUrl(v) {
+  return [v.menu_url, v.website].find((u) => /^https?:\/\//i.test(u || '')) || null;
+}

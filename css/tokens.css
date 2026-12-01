@@ -20,6 +20,8 @@
   --mustard: #F2B705;
   --palta: #5E9B2E;
 
+  /* Menu headings: a serif, like a printed carta. System faces only (the CSP allows self-hosted fonts). */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font: "Nunito", ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
 
   --radius-sm: 10px;
@@ -37,6 +39,9 @@
   --pin-low: #9BD46A;
   --pin-mid: #FFD45C;
   --pin-high: #FF8A6B;
+  --pin-low-dot: #4E9A2A;
+  --pin-mid-dot: #E8A400;
+  --pin-high-dot: #D9382A;
 
   /* Footer Kit reads these */
   --footer-text: var(--text-muted);

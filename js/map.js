@@ -1,6 +1,7 @@
 // Leaflet is loaded as a classic script (vendor/leaflet) and read from window.L.
 import { escHtml } from './utils.js';
-import { money, pinLabel, band } from './format.js';
+import { money, pinLabel, band, kindLabel } from './format.js';
+import { venueActions } from './render.js';
 
 const SANTIAGO = [-33.43, -70.6];
 let map = null;
@@ -14,12 +15,15 @@ export function initMap(el, onPick) {
     el.textContent = 'El mapa no pudo cargar.';
     return;
   }
-  map = L.map(el, { zoomControl: true, attributionControl: true }).setView(SANTIAGO, 13);
-  // OSM's standard tiles, darkened in CSS (.cs-map .leaflet-tile-pane) to sit in the dark page.
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  map = L.map(el, { zoomControl: true, attributionControl: true, maxZoom: 16 }).setView(SANTIAGO, 13);
+  // Esri Light Gray Canvas: a quiet base plus a separate, sparse label layer, so the price
+  // pins carry the colour. Both are keyless; the attribution below is required.
+  const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
+  L.tileLayer(`${esri}/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+    maxZoom: 16,
+    attribution: 'Mapa base &copy; Esri, HERE, Garmin, &copy; colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
+  L.tileLayer(`${esri}/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16 }).addTo(map);
   layer = L.layerGroup().addTo(map);
   map.on('popupopen', (e) => {
     const id = e.popup?._source?.options?.venueId;
@@ -31,15 +35,14 @@ function popupHtml(v, styleLabel) {
   const items = v.items
     .slice()
     .sort((a, b) => a.price_clp - b.price_clp)
-    .slice(0, 6)
-    .map((i) => `<li><span>${escHtml(i.name)}</span><b>${money(i.price_clp)}</b></li>`)
+    .slice(0, 5)
+    .map((i) => `<li><span>${escHtml(i.name)}</span><i aria-hidden="true"></i><b>${money(i.price_clp)}</b></li>`)
     .join('');
-  const link = [v.menu_url, v.website].find((u) => /^https?:\/\//i.test(u || ''));
   return `<div class="cs-pop">
     <strong class="cs-pop__name">${escHtml(v.name)}</strong>
-    <span class="cs-pop__meta">${escHtml(v.comuna)} · ${escHtml(styleLabel)} desde ${money(v.price_clp)}</span>
+    <span class="cs-pop__meta">${escHtml(kindLabel(v.kind))} · ${escHtml(v.comuna)}</span>
     <ul class="cs-pop__items">${items}</ul>
-    ${link ? `<a href="${escHtml(link)}" target="_blank" rel="noopener noreferrer">Ver la carta</a>` : ''}
+    <div class="cs-venue__actions">${venueActions(v)}</div>
   </div>`;
 }
 
@@ -71,7 +74,7 @@ export function drawVenues(venues, overall, styleLabel, { fit = true } = {}) {
 export function focusVenue(id) {
   const m = markers.get(id);
   if (!m || !map) return;
-  map.setView(m.getLatLng(), Math.max(map.getZoom(), 16), { animate: true });
+  map.setView(m.getLatLng(), Math.max(map.getZoom(), 15), { animate: true });
   m.openPopup();
 }
 
