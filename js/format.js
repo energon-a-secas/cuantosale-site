@@ -1,0 +1,35 @@
+const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+const num = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 1 });
+
+export const money = (n) => (n == null ? 'sin dato' : clp.format(n));
+export const decimal = (n) => num.format(n);
+
+/** "$4,3 mil" style label for a map pin, short enough to read at a glance. */
+export function pinLabel(n) {
+  if (n == null) return '';
+  return n >= 10000 ? `$${Math.round(n / 1000)}k` : `$${num.format(Math.round(n / 100) / 10)}k`;
+}
+
+export function km(n) {
+  return n < 1 ? `${Math.round(n * 1000)} m` : `${num.format(n)} km`;
+}
+
+export function pct(n) {
+  if (n == null) return '';
+  if (Math.abs(n) < 0.5) return 'igual al total';
+  return `${n > 0 ? '+' : '−'}${num.format(Math.abs(n))}% vs total`;
+}
+
+export function readDate(iso) {
+  if (!iso) return '';
+  const d = new Date(`${iso.slice(0, 10)}T12:00:00`);
+  return d.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+/** Price band of a venue against the current style's quartiles: cheap, mid or high. */
+export function band(price, overall) {
+  if (!overall || price == null) return 'mid';
+  if (price <= overall.p25_clp) return 'low';
+  if (price >= overall.p75_clp) return 'high';
+  return 'mid';
+}
