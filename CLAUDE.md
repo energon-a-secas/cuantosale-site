@@ -6,12 +6,18 @@ Spanish UI (`lang="es"`).
 ## Modules
 
 - `js/app.js`: loads `data/completos.json`, then renders and binds
-- `js/state.js`: state, saved style and comuna, venue filtering and distance sort
+- `js/state.js`: state, saved category, style and comuna, venue filtering and distance sort
 - `js/render.js`: chips, hero, comuna ranking, venue list, legend, footer line
 - `js/map.js`: Leaflet map (global `L` from `vendor/leaflet/`), price pins, popups
 - `js/events.js`: chips, comuna select, tabs (phone), list clicks, "Cerca de mí"
 - `js/format.js`: CLP money, pin labels, quartile band
 - `scripts/snapshot.py`: pulls the Ganimedes (taim) completo API into `data/completos.json`
+- `scripts/build_catalog.py`: writes `data/catalog.json`, the file the app loads: completos from
+  that snapshot plus seven more categories (empanadas, sándwiches, platos chilenos, helados, té y
+  once, dulces, tragos) matched by item name in the Ganimedes research records
+  (`team/Ganimedes/research/data/{records,nunoa/records,lascondes/records}`, git-ignored there).
+  Run `snapshot.py` first. Category rules are the `CATEGORIES` table at the top.
+- `icons/*.svg`: one drawn icon per category; `logo.svg` is the italiano between ¿ and ?
 
 ## Gotchas
 
@@ -35,3 +41,8 @@ Spanish UI (`lang="es"`).
   Namecheap record exists the site is served at https://energon-a-secas.github.io/cuantosale-site/,
   so every asset path in `index.html` is relative. To switch: create the DNS record, rename
   `CNAME.pending` to `CNAME`, commit, push.
+- Non-completo categories are a first pass (name regex over menus, cheapest regular item per
+  venue, packs divided by the count in the name). The hero says so. Spot-check a sample before
+  trusting a figure; `build_catalog.py` prints counts and medians per style.
+- `favicon.svg` and the PNG/ICO set are rendered from `icons/completo.svg` plus the ¿ ? glyphs
+  (headless Chrome screenshots; the HTML wrapper needs `<meta charset="utf-8">` or ¿ renders as Â¿).

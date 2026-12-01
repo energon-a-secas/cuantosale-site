@@ -18,15 +18,15 @@
   <meta name="color-scheme" content="light">
   <link rel="manifest" href="site.webmanifest">
   <title>Cuánto Sale</title>
-  <meta name="description" content="Cuánto sale un completo en Santiago: precios por comuna y en el mapa, leídos de la carta de cada local.">
+  <meta name="description" content="Cuánto sale un completo, una empanada o una cazuela en Santiago: precios por comuna y en el mapa, leídos de la carta de cada local.">
   <meta property="og:title" content="Cuánto Sale">
-  <meta property="og:description" content="Cuánto sale un completo en Santiago: precios por comuna y en el mapa, leídos de la carta de cada local.">
+  <meta property="og:description" content="Cuánto sale un completo, una empanada o una cazuela en Santiago: precios por comuna y en el mapa, leídos de la carta de cada local.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cuantosale.neorgon.com/">
   <meta property="og:site_name" content="Neorgon">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cuánto Sale">
-  <meta name="twitter:description" content="Cuánto sale un completo en Santiago: precios por comuna y en el mapa, leídos de la carta de cada local.">
+  <meta name="twitter:description" content="Cuánto sale un completo, una empanada o una cazuela en Santiago: precios por comuna y en el mapa, leídos de la carta de cada local.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cuantosale.neorgon.com/">
   <meta property="og:locale" content="es_CL">
@@ -71,7 +71,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Cuánto Sale",
-    "description": "Cuánto sale un completo en Santiago: precios por comuna y en el mapa, leídos de la carta de cada local.",
+    "description": "Cuánto sale un completo, una empanada o una cazuela en Santiago: precios por comuna y en el mapa, leídos de la carta de cada local.",
     "url": "https://cuantosale.neorgon.com/",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "Any",
@@ -93,10 +93,10 @@
            so clicking either resets the view. The hub icon in .header-right
            is the only header link to neorgon.com. -->
       <a href="./" class="header-title-link">
-        <img src="logo.svg" class="header-logo-img" alt="" width="36" height="36">
+        <img src="logo.svg" class="header-logo-img cs-logo" alt="" width="68" height="36">
         <div class="header-title-wrap">
           <h1>Cuánto Sale</h1>
-          <div class="header-subtitle">Precios de completos en Santiago, por comuna</div>
+          <div class="header-subtitle">Precios de comida chilena en Santiago, por comuna</div>
         </div>
       </a>
     </div>
@@ -138,6 +138,8 @@
 
   <!-- template:main -->
   <main id="main" tabindex="-1" class="cs">
+    <div class="cs-cats" role="radiogroup" aria-label="Categoría" id="catBar"></div>
+
     <div class="cs-controls">
       <div class="cs-styles" role="radiogroup" aria-label="Tipo" id="styleChips"></div>
       <label class="cs-comuna">

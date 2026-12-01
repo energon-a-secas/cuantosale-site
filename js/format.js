@@ -37,10 +37,12 @@ export function band(price, overall) {
 const KINDS = { restaurant: 'Restaurante', fast_food: 'Comida rápida', cafe: 'Café', bar: 'Bar', pub: 'Bar' };
 export const kindLabel = (k) => KINDS[k] || 'Local';
 
-/** Google Maps search for the venue (Maps URLs, no key): name and comuna, Santiago. */
+/** Google Maps for the venue (Maps URLs, no key): its place id when the research has one,
+ *  else a search for name and comuna. */
 export function googleMapsUrl(v) {
-  const q = `${v.name}, ${v.comuna}, Santiago, Chile`;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const q = encodeURIComponent(`${v.name}, ${v.comuna}, Santiago, Chile`);
+  const id = /^[\w-]{10,}$/.test(v.place_id || '') ? `&query_place_id=${v.place_id}` : '';
+  return `https://www.google.com/maps/search/?api=1&query=${q}${id}`;
 }
 
 /** The venue's own menu page, or its site; only http(s). */

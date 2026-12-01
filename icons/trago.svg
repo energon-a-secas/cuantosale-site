@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="drink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3B0"/><stop offset="1" stop-color="#C9D86A"/></linearGradient></defs>
+  <ellipse cx="32" cy="57" rx="13" ry="2.4" fill="#8A4A1C" opacity=".14"/>
+  <path d="M14 14h36l-4 34a6 6 0 0 1-6 5.4H24a6 6 0 0 1-6-5.4z" fill="#E9F3F6" opacity=".9"/>
+  <path d="M16.6 26h30.8l-2.6 22a4 4 0 0 1-4 3.6H23.2a4 4 0 0 1-4-3.6z" fill="url(#drink)"/>
+  <path d="M15.6 18h32.8l-1 8H16.6z" fill="#FFFDF4"/>
+  <g fill="#F1EBD6"><circle cx="22" cy="21" r="1.2"/><circle cx="30" cy="22.5" r="1"/><circle cx="40" cy="21" r="1.2"/></g>
+  <circle cx="34" cy="21.6" r="1" fill="#8A5A2A"/>
+  <path d="M14 14h36" stroke="#C9DCE2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M19 30l2.6 17" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <path d="M41 8.6a8.5 8.5 0 0 1 13.4 8.6l-6.6-3.2z" fill="#A5D45E"/>
+  <path d="M42.6 9.4l5.2 4.8M46 8.6l1.8 5.6M50.6 10.8l-2.8 3.4" stroke="#E2F2B6" stroke-width="1"/>
+</svg>

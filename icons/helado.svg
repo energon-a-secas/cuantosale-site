@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2BE6E"/><stop offset="1" stop-color="#D58C3E"/></linearGradient></defs>
+  <ellipse cx="32" cy="59" rx="10" ry="2" fill="#8A4A1C" opacity=".14"/>
+  <path d="M20 34h24L33.6 57.5a1.8 1.8 0 0 1-3.2 0z" fill="url(#cone)"/>
+  <path d="M23 36l14 14M29 35l12 12M35 35l6 6M41 36l-14 14M35 35L24 46M29 35l-6 6" stroke="#B9732C" stroke-width="1.3" opacity=".7"/>
+  <circle cx="32" cy="17" r="10" fill="#F6A6B8"/>
+  <path d="M25 13.5a8 8 0 0 1 6-4" stroke="#FFD3DD" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M18.5 31c-3 0-3.6-5 0-6.4 0-6 9-8.4 13.5-4.6 4.5-3.8 13.5-1.4 13.5 4.6 3.6 1.4 3 6.4 0 6.4z" fill="#FFF3DC"/>
+  <path d="M21 33.5c0 2.6 2.4 2.6 2.4 0M38 33.5c0 3.6 2.6 3.6 2.6 0" stroke="#FFF3DC" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <path d="M22.5 24c2-2.4 5-3 7.5-1.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <circle cx="32" cy="5.8" r="3.2" fill="#D9382A"/><path d="M32 3c1-1.6 2.6-2 4-1.6" stroke="#4E8A2A" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</svg>

@@ -30,9 +30,9 @@ How much a completo costs in Santiago: prices by comuna and on a map, read from 
 
 ## Overview
 
-Pick a style (italiano, completo, dinámico, hot dog, as) and see the median price, the
-range and how many minutes of minimum wage it costs, per comuna and venue by venue on a
-map. On a phone, "Cerca de mí" sorts the venues by distance. No account needed.
+Pick a food (completos first, then empanadas, sándwiches, platos chilenos such as cazuela,
+helados, té y once, dulces and tragos) and a style, and see the median price, the range and how
+many minutes of minimum wage it costs, per comuna and venue by venue on a map. On a phone, "Cerca de mí" sorts the venues by distance. No account needed.
 
 **Live:** https://energon-a-secas.github.io/cuantosale-site/ (cuantosale.neorgon.com once DNS is set)
 
@@ -56,7 +56,11 @@ rebuilt, so the site ships a snapshot:
 
 ```bash
 python3 scripts/snapshot.py      # rewrites data/completos.json from the live API
+python3 scripts/build_catalog.py --records <Ganimedes>/research/data/records     <Ganimedes>/research/data/nunoa/records <Ganimedes>/research/data/lascondes/records
 ```
+
+The other categories come from the same venue research, matched by item name: a first pass,
+to be refined.
 
 Coverage today: Providencia, Ñuñoa and Las Condes, menus read 23 to 27 November 2026.
 

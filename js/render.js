@@ -1,21 +1,28 @@
 import { $, escHtml } from './utils.js';
-import { STYLES, current, visibleVenues } from './state.js';
+import { TOPPINGS, category, current, visibleVenues } from './state.js';
 import { money, decimal, km, readDate, band, kindLabel, googleMapsUrl, menuUrl } from './format.js';
 import { drawVenues } from './map.js';
 
-const styleOf = (key) => STYLES.find((s) => s.key === key) || { short: key, noun: key, toppings: [] };
-const styleShort = (key) => styleOf(key).short;
+const icon = (name) => `icons/${name}.svg`;
 
 export function renderControls(s) {
-  const chips = $('styleChips');
-  chips.innerHTML = STYLES.map((st) => {
+  $('catBar').innerHTML = s.data.categories.map((c) => {
+    const on = c.key === s.category;
+    return `<button type="button" class="cs-cat" role="radio" aria-checked="${on}" tabindex="${on ? 0 : -1}" data-category="${escHtml(c.key)}">
+      <img src="${icon(c.icon)}" alt="" width="40" height="40"><span>${escHtml(c.label)}</span></button>`;
+  }).join('');
+
+  const cat = category(s);
+  $('styleChips').innerHTML = cat.styles.map((st) => {
     const on = st.key === s.style;
-    return `<button type="button" class="cs-chip" role="radio" aria-checked="${on}" tabindex="${on ? 0 : -1}" data-style="${st.key}">
-      <span class="cs-dots" aria-hidden="true">${st.toppings.map((t) => `<i class="t-${t}"></i>`).join('')}</span>${escHtml(st.short)}</button>`;
+    const dots = (TOPPINGS[st.key] && cat.key === 'completos')
+      ? `<span class="cs-dots" aria-hidden="true">${TOPPINGS[st.key].map((t) => `<i class="t-${t}"></i>`).join('')}</span>` : '';
+    return `<button type="button" class="cs-chip" role="radio" aria-checked="${on}" tabindex="${on ? 0 : -1}" data-style="${escHtml(st.key)}">
+      ${dots}${escHtml(st.short)}</button>`;
   }).join('');
 
   const select = $('comunaSelect');
-  const comunas = (s.data?.meta?.comunas || []).slice().sort((a, b) => a.comuna.localeCompare(b.comuna, 'es'));
+  const comunas = (s.data.meta.comunas || []).slice().sort((a, b) => a.comuna.localeCompare(b.comuna, 'es'));
   select.innerHTML = '<option value="">Todas las comunas</option>' + comunas
     .map((c) => `<option value="${escHtml(c.comuna_code)}">${escHtml(c.comuna)}</option>`).join('');
   select.value = s.comuna;
@@ -30,12 +37,14 @@ function heroFigures(s) {
 
 export function renderHero(s) {
   const { stats, where } = heroFigures(s);
-  const st = styleOf(s.style);
-  const label = s.data.meta.styles.find((x) => x.key === s.style)?.label || st.short;
+  const cat = category(s);
+  const st = current(s);
   const hero = $('hero');
-  const art = '<img class="cs-hero__art" src="logo.svg" alt="" width="132" height="132">';
+  const art = `<img class="cs-hero__art" src="${icon(cat.icon)}" alt="" width="132" height="132">`;
+  const firstPass = cat.source === 'menus'
+    ? '<p class="cs-hero__note">Primera pasada: precios buscados por nombre en las cartas. Se van a refinar.</p>' : '';
   if (!stats || !stats.venues) {
-    hero.innerHTML = `${art}<p class="cs-hero__empty">Ningún local de la muestra vende ${escHtml(st.noun.toLowerCase())} ${escHtml(where)}. Prueba otra comuna.</p>`;
+    hero.innerHTML = `${art}<div class="cs-hero__text"><p class="cs-hero__empty">Ningún local de la muestra vende ${escHtml(st.noun.toLowerCase())} ${escHtml(where)}. Prueba otra comuna.</p></div>`;
     return;
   }
   const thin = stats.low_sample ? ' <span class="cs-badge" title="Menos de cinco locales">muestra chica</span>' : '';
@@ -47,15 +56,16 @@ export function renderHero(s) {
   hero.innerHTML = `
     ${art}
     <div class="cs-hero__text">
-      <span class="cs-hero__q">${escHtml(st.noun)} sale</span>
+      <span class="cs-hero__q">¿Cuánto sale ${escHtml(st.noun.toLowerCase())}?</span>
       <span class="cs-hero__price">${money(stats.median_clp)}</span>
-      <span class="cs-hero__where">mediana ${escHtml(where)}<span class="cs-hero__label"> · ${escHtml(label)}</span></span>
+      <span class="cs-hero__where">mediana ${escHtml(where)}<span class="cs-hero__label"> · ${escHtml(st.label)}</span></span>
       <ul class="cs-facts">
       <li class="cs-fact">${money(stats.min_clp)} <small>a</small> ${money(stats.max_clp)}</li>
       <li class="cs-fact">${stats.venues} <small>locales</small>${thin}</li>
       <li class="cs-fact">${decimal(stats.minutes_of_minimum_wage)} min <small>de sueldo mínimo</small></li>
       ${vs}
       </ul>
+      ${firstPass}
     </div>`;
 }
 
@@ -91,6 +101,7 @@ export function renderVenues(s) {
   $('listTitle').textContent = s.here ? 'Cerca de ti' : 'Dónde comer';
   $('venueList').innerHTML = venues.map((v) => {
     const cheapest = v.items.slice().sort((a, b) => a.price_clp - b.price_clp)[0];
+    const pack = cheapest?.pack ? ` (${cheapest.pack} por ${money(cheapest.pack_price_clp)})` : '';
     const chain = v.chain ? ' · cadena' : '';
     const dist = v._km != null && s.here ? ` · ${km(v._km)}` : '';
     return `<li class="cs-venue${v.id === s.selected ? ' is-on' : ''}">
@@ -98,7 +109,7 @@ export function renderVenues(s) {
         <span class="cs-venue__name">${escHtml(v.name)}</span>
         <span class="cs-venue__meta">${escHtml(kindLabel(v.kind))} · ${escHtml(v.comuna)}${chain}${dist}</span>
         <span class="cs-dish">
-          <span class="cs-dish__name">${escHtml(cheapest?.name || '')}</span>
+          <span class="cs-dish__name">${escHtml(cheapest?.name || '')}${escHtml(pack)}</span>
           <span class="cs-dish__leader" aria-hidden="true"></span>
           <span class="cs-dish__price cs-dish__price--${band(v.price_clp, overall)}">${money(v.price_clp)}</span>
         </span>
@@ -130,5 +141,5 @@ export function render(s, { fit = true } = {}) {
   renderComunas(s);
   const venues = renderVenues(s);
   renderLegend(s);
-  drawVenues(venues, current(s).overall, styleShort(s.style), { fit });
+  drawVenues(venues, current(s).overall, current(s).short, { fit });
 }

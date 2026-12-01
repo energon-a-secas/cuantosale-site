@@ -1,5 +1,5 @@
 import { $, showToast } from './utils.js';
-import { STYLES, save } from './state.js';
+import { category, save } from './state.js';
 import { render, renderVenues } from './render.js';
 import { focusVenue, showHere, refreshSize } from './map.js';
 
@@ -38,10 +38,30 @@ export function bindEvents(s) {
   $('styleChips').addEventListener('keydown', (e) => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
     e.preventDefault();
-    const i = STYLES.findIndex((st) => st.key === s.style);
+    const styles = category(s).styles;
+    const i = styles.findIndex((st) => st.key === s.style);
     const step = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
-    const next = STYLES[(i + step + STYLES.length) % STYLES.length];
+    const next = styles[(i + step + styles.length) % styles.length];
     $('styleChips').querySelector(`[data-style="${next.key}"]`)?.click();
+  });
+
+  $('catBar').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-category]');
+    if (!b || b.dataset.category === s.category) return;
+    s.category = b.dataset.category;
+    s.style = category(s).styles[0].key;
+    s.selected = null;
+    save(s);
+    render(s);
+    $('catBar').querySelector(`[data-category="${s.category}"]`)?.focus();
+  });
+  $('catBar').addEventListener('keydown', (e) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const cats = s.data.categories;
+    const i = cats.findIndex((c) => c.key === s.category);
+    const next = cats[(i + (e.key === 'ArrowLeft' ? -1 : 1) + cats.length) % cats.length];
+    $('catBar').querySelector(`[data-category="${next.key}"]`)?.click();
   });
 
   $('comunaSelect').addEventListener('change', (e) => {
